@@ -50,7 +50,7 @@ void handleUserCommand(String cmd);                                             
 
 //**************************************************************** LCD *****************************************************************
 
-LiquidCrystal_I2C lcd(0x27, 20, 4);                                                         //  CONFIGURATION LCD ADDRESS 0X27.
+LiquidCrystal_I2C lcd(0x27, 20, 4);                                                         //  CONFIGURATION LCD ADDRESS 0X27. / 0x3F
 
 //******************************************************* PUSH BOTTON SWITCH ***********************************************************
 
@@ -87,7 +87,7 @@ bool sequenceRunning = false;                                                   
 
 const unsigned long debounceDelay = 50;                                                     //  debounceDelay OF BUTTON.
 const unsigned long outputDebounceDelay = 200;
-const unsigned long outputPulseWidth = 500;
+const unsigned long outputPulseWidth = 500;                                                  // 500 MS (PULSE OF INCREASE AND DECRASE)
 const unsigned long wifiCheckInterval = 5000;                                               //  DELAY FOR WIFI CHECKING.
 
 //********************************************************* MENU STATE  **************************************************************
@@ -165,7 +165,7 @@ struct Settings {                                                               
 } settings;
 
 //======================================================================================================================================
-//                                                    PERSISTENT STORAGE FUNCTIONS
+//                                                    PERSISTENT STORAGE FUNCTIONS //KEEP VALUES IN LOCAL STORAGE
 //======================================================================================================================================
 
 void loadSettings() {                                                                       //  STRUCTURE LOAD SETTING VALUES FROM STORAGE[NVS] TO VARIABLE.
@@ -325,7 +325,7 @@ void loop() {
     Serial.print("modeStatus = ");
     Serial.println(currentMode);
     lastMode = currentMode;
-      if(modeStatus == 0){
+      if(modeStatus == 1){
       lastestRGB.lastr = 0;
       lastestRGB.lastg = 0;
       lastestRGB.lastb = 0;
