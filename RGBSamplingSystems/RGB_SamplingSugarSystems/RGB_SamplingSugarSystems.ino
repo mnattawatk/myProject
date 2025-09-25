@@ -592,7 +592,6 @@ void runSequence() {                                                            
         RGBValue snap = snapRGB(true); // true = แสดงผลด้วย
           if (snap.valid) {
             ICUMSA = (float)settings.InterceptValue + (((float)settings.SloveValue*((float)snap.r + (float)snap.g))/(float)snap.b);                    // CALCULATION RGB TO ICUMSA UNIT.
-
             Serial.print("ICUMSA = ");
             Serial.println(ICUMSA);
             snapShot = true;
@@ -903,7 +902,7 @@ void handleDigitInput(String btn, String label) {
       value = -value;
     }
 
-    saveSettingValue(label, value);
+    //saveSettingValue(label, value);
     
     editingDigits = false;
     activeLabel = "";
@@ -942,12 +941,12 @@ void handleDigitInput(String btn, String label) {
   lcd.setCursor(3, 0);
   lcd.print(label);
 
-  int currentValue = getCurrentValue(label);
+  //int currentValue = getCurrentValue(label);
   lcd.setCursor(0, 1);
   lcd.print("CURRENTLY: ");
-  lcd.print(currentValue);
+ // lcd.print(currentValue);
   
-  if (label != "SLOVE" && label != "INTERCEPT" && label != "SAMPLING TIME") {
+  if (label != "SLOVE" && label != "INTERCEPT" && label != "SAMPLING TIME"  && !(label.startsWith("UP ") || label.startsWith("MID ") || label.startsWith("UNDER "))) {
     lcd.setCursor(16, 1);
     lcd.print(" SEC");
   } else if (label == "SAMPLING TIME") {
@@ -955,7 +954,7 @@ void handleDigitInput(String btn, String label) {
     lcd.print("MIN");
   }else if (label.startsWith("UP ") || label.startsWith("MID ") || label.startsWith("UNDER ")) {
     lcd.setCursor(17, 1);
-    lcd.print("UNIT");
+    lcd.print("ICS");
   }
 
   // Display input area
@@ -983,13 +982,16 @@ void handleDigitInput(String btn, String label) {
   }
   
   // Show unit
-  if (label != "SLOVE" && label != "INTERCEPT" && label != "SAMPLING TIME") {
+  if (label != "SLOVE" && label != "INTERCEPT" && label != "SAMPLING TIME" && !(label.startsWith("UP ") || label.startsWith("MID ") || label.startsWith("UNDER "))) {
     lcd.setCursor(17, 2);
     lcd.print("SEC");
   }
   if (label == "SAMPLING TIME") {
     lcd.setCursor(17, 2);
     lcd.print("MIN");
+  }else if (label.startsWith("UP ") || label.startsWith("MID ") || label.startsWith("UNDER ")) {
+    lcd.setCursor(17, 2);
+    lcd.print("ICS");
   }
 
   lcd.setCursor(0, 3);
@@ -1157,37 +1159,6 @@ void handleWifiMenu(String btn) {                                               
   lcd.setCursor(0, 3);                                                                    //  SET CURSOR LCD.
   lcd.print("EXIST         SELECT");                                                      //  PRINT MESSAGE ON SERIAL MONITOR.
 }
-// รอแก้บัค
-// void sendToPI(float value, String timestamp, const char* url) {
-//   if (WiFi.status() == WL_CONNECTED) {
-//     HTTPClient http;
-//     WiFiClientSecure client;
-//     client.setInsecure();
-
-//     String auth = base64::encode(String(pi_username) + ":" + String(pi_password));
-//     String payload = "{\"Timestamp\":\"" + timestamp + "\",\"Value\":" + String(value) + ",\"Good\":true}";
-
-//     http.begin(client, url);
-//     http.addHeader("Authorization", "Basic " + auth);
-//     http.addHeader("Content-Type", "application/json");
-
-//     int httpResponseCode = http.POST(payload);
-
-//     if (httpResponseCode > 0) {
-//       String response = http.getString();
-//       Serial.println("Response: " + response);
-//       sequenceStep = 0;
-//       sendingToPiFlag = true;
-//     } else {
-//       Serial.println("Error sending data to PI Web API");
-//       sequenceStep = 0;
-//       sendingToPiFlag = true;
-//     }
-
-//     http.end();
-    
-//   }
-// }
 
 void sendToPI(float value, String timestamp, const char* url) {
   if (WiFi.status() != WL_CONNECTED) {
@@ -1245,7 +1216,6 @@ void sendToPI(float value, String timestamp, const char* url) {
 
   http.end();
 }
-
 
 String getISOTimestamp() {                                               // FUNCTION TIME IN STRING. 
   struct tm timeinfo;                                                    // DECLARE [tm] TO STRUCTURE.
